@@ -91,6 +91,31 @@ a { color: inherit; }
 .icon-btn:hover { color: var(--accent); border-color: var(--accent-line); }
 .icon-btn svg { width: 20px; height: 20px; grid-area: 1 / 1; }
 
+/* 聯絡我按鈕 */
+.contact-btn {
+  height: 40px; padding: 0 12px; border: 0; border-radius: 10px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  font: inherit; font-size: .9rem; font-weight: 600; line-height: 1;
+  color: var(--btn-text); background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: transform .2s, box-shadow .2s;
+}
+.contact-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px var(--accent-line); }
+.contact-btn svg { width: 18px; height: 18px; display: none; }
+
+.logo-short { display: none; }
+/* 極窄螢幕（如 320px）：名字縮成縮寫、按鈕稍微縮小，確保一行放得下 */
+@media (max-width: 389px) {
+  .container { padding: 0 14px; }
+  .header-actions { gap: 4px; }
+  .icon-btn { width: 36px; height: 36px; }
+  .contact-btn { height: 36px; padding: 0 10px; }
+  .nav-toggle { width: 38px; }
+}
+@media (max-width: 349px) {
+  .logo-full { display: none; }
+  .logo-short { display: inline; }
+}
+
 /* 主題圖示：深色時顯示太陽（切到淺色），淺色時顯示月亮 */
 .icon-moon { display: none; }
 [data-theme="light"] .icon-sun { display: none; }
@@ -272,6 +297,66 @@ mark { background: none; color: var(--accent); font-weight: 600; }
 }
 .to-top.show { opacity: 1; visibility: visible; transform: none; }
 
+/* ===== 聯絡表單彈窗 ===== */
+html.modal-open { overflow: hidden; }
+.contact-dialog {
+  width: calc(100% - 32px); max-width: 480px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px);
+  padding: 0; margin: auto; overflow: auto;
+  border: 1px solid var(--line); border-radius: 18px;
+  background: var(--card); color: var(--text); box-shadow: var(--shadow);
+}
+.contact-dialog::backdrop { background: rgba(5, 8, 12, .6); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.contact-dialog[open] { animation: dialog-in .25s ease; }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+
+.dialog-inner { position: relative; padding: 28px 22px 24px; }
+.dialog-close {
+  position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; padding: 0;
+  display: grid; place-items: center; cursor: pointer;
+  border: 0; border-radius: 10px; background: transparent; color: var(--muted);
+  transition: background .2s, color .2s;
+}
+.dialog-close:hover { background: var(--bg-alt); color: var(--text); }
+.dialog-close svg { width: 22px; height: 22px; }
+.contact-dialog h2 { font-size: 1.4rem; margin-bottom: 6px; padding-right: 40px; }
+.dialog-lead { color: var(--muted); font-size: .95rem; margin-bottom: 20px; }
+
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: .9rem; font-weight: 600; margin-bottom: 6px; }
+.req { color: var(--accent); }
+.field input, .field textarea {
+  width: 100%; padding: 11px 13px; border-radius: 10px;
+  font: inherit; font-size: 16px; /* 16px 以上可避免 iOS 自動放大 */
+  color: var(--text); background: var(--bg); border: 1px solid var(--line);
+  transition: border-color .2s, box-shadow .2s;
+}
+.field textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+.field input::placeholder { color: var(--muted); opacity: .7; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.field [aria-invalid="true"], .field [aria-invalid="true"]:focus { border-color: #e5534b; }
+.field [aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(229, 83, 75, .15); }
+.field-error { margin: 4px 0 0; font-size: .82rem; color: #e5534b; min-height: 0; }
+.field-error:empty { display: none; }
+
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.form-status { margin: 4px 0 12px; font-size: .9rem; }
+.form-status:empty { display: none; }
+.form-status.error { color: #e5534b; }
+.form-status a { color: var(--accent); }
+.btn-block { display: block; width: 100%; border: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: 1rem; }
+.submit-btn[disabled] { opacity: .65; cursor: wait; transform: none; box-shadow: none; }
+
+.dialog-success { text-align: center; padding: 16px 0 4px; }
+.dialog-success h2 { padding-right: 0; }
+.dialog-success p { color: var(--muted); }
+.success-icon {
+  width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1.6rem; font-weight: 700;
+  color: var(--btn-text); background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+.dialog-done { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+
 /* Reveal 動畫（只在 JS 啟用時隱藏，避免無 JS 時內容消失） */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
 .js .reveal.visible { opacity: 1; transform: none; }
@@ -287,6 +372,9 @@ mark { background: none; color: var(--accent); font-weight: 600; }
   .skill-card:last-child { grid-column: 1 / -1; }
   .br-md { display: inline; }
   .hero-photo { width: 260px; }
+  .contact-btn { padding: 0 14px; }
+  .contact-btn svg { display: block; }
+  .dialog-inner { padding: 34px 32px 28px; }
 }
 
 /* ===== 桌機 ≥ 960px ===== */

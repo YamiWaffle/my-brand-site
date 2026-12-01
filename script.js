@@ -68,6 +68,152 @@
     }
   });
 
+  /* ---- 聯絡表單 ---- */
+  // 寄送服務：FormSubmit（免費、免註冊）。第一次送出時，FormSubmit 會寄一封啟用信到下方信箱，點擊確認後才會開始轉寄。
+  // 啟用後 FormSubmit 會提供一組隨機代碼，可把網址中的 email 換成該代碼，避免信箱被爬蟲抓走。
+  var CONTACT_EMAIL = 'jamesrmp4@gmail.com';
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + CONTACT_EMAIL;
+
+  var dialog = document.getElementById('contact-dialog');
+  var contactBtn = document.querySelector('.contact-btn');
+  var form = document.getElementById('contact-form');
+  var statusEl = form.querySelector('.form-status');
+  var submitBtn = form.querySelector('.submit-btn');
+  var formView = dialog.querySelector('[data-view="form"]');
+  var successView = dialog.querySelector('[data-view="success"]');
+  var supportsDialog = typeof dialog.showModal === 'function';
+
+  function openDialog() {
+    setMenu(false);
+    formView.hidden = false;
+    successView.hidden = true;
+    if (supportsDialog) dialog.showModal(); else dialog.setAttribute('open', '');
+    root.classList.add('modal-open');
+    window.setTimeout(function () { form.elements.name.focus(); }, 50);
+  }
+  function closeDialog() {
+    if (supportsDialog && dialog.open) dialog.close();
+    else dialog.removeAttribute('open');
+  }
+  // 關閉後（含按 Esc）：解除背景鎖定、焦點回到「聯絡我」按鈕。未送出的內容會保留，再次開啟可繼續填寫。
+  dialog.addEventListener('close', function () {
+    root.classList.remove('modal-open');
+    contactBtn.focus();
+  });
+
+  contactBtn.addEventListener('click', openDialog);
+  dialog.querySelector('.dialog-close').addEventListener('click', closeDialog);
+  dialog.querySelector('.dialog-done').addEventListener('click', closeDialog);
+
+  // 點擊空白處（彈窗外的遮罩）關閉。按下與放開都在遮罩上才算，避免在輸入框內拖曳選字時誤關。
+  var downOnBackdrop = false;
+  dialog.addEventListener('pointerdown', function (e) { downOnBackdrop = e.target === dialog; });
+  dialog.addEventListener('click', function (e) {
+    if (e.target === dialog && downOnBackdrop) closeDialog();
+    downOnBackdrop = false;
+  });
+
+  // 驗證
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function setFieldError(input, msg) {
+    var err = document.getElementById(input.id + '-err');
+    if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+    if (err) err.textContent = msg || '';
+  }
+  function validate() {
+    var f = form.elements;
+    var firstBad = null;
+    var rules = [
+      [f.name, f.name.value.trim() ? '' : '請填寫姓名'],
+      [f.email, !f.email.value.trim() ? '請填寫 Email' : (EMAIL_RE.test(f.email.value.trim()) ? '' : 'Email 格式不正確')],
+      [f.message, f.message.value.trim() ? '' : '請填寫訊息內容']
+    ];
+    rules.forEach(function (r) {
+      setFieldError(r[0], r[1]);
+      if (r[1] && !firstBad) firstBad = r[0];
+    });
+    if (firstBad) firstBad.focus();
+    return !firstBad;
+  }
+  // 使用者修正後即時清除錯誤提示
+  ['name', 'email', 'message'].forEach(function (n) {
+    form.elements[n].addEventListener('input', function () {
+      if (this.getAttribute('aria-invalid') === 'true') setFieldError(this, '');
+    });
+  });
+
+  function setStatus(html, isError) {
+    statusEl.innerHTML = html;
+    statusEl.classList.toggle('error', !!isError);
+  }
+  function mailtoLink(d) {
+    var subject = d.subject || ('來自個人網站的訊息 — ' + d.name);
+    var body = d.message + '\n\n——\n' + d.name + '\n' + d.email;
+    return 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+  function showSuccess() {
+    form.reset();
+    setStatus('');
+    formView.hidden = true;
+    successView.hidden = false;
+    dialog.querySelector('.dialog-done').focus();
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    setStatus('');
+    if (!validate()) return;
+
+    var f = form.elements;
+    var data = {
+      name: f.name.value.trim(),
+      email: f.email.value.trim(),
+      subject: f.subject.value.trim(),
+      message: f.message.value.trim()
+    };
+
+    // 防機器人欄位被填寫：假裝成功，不實際寄送
+    if (f._honey.value) { showSuccess(); return; }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = '送出中…';
+
+    var controller = 'AbortController' in window ? new AbortController() : null;
+    var timer = window.setTimeout(function () { if (controller) controller.abort(); }, 15000);
+
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name: data.name,
+        email: data.email,
+        subject: data.subject || '（未填寫）',
+        message: data.message,
+        _subject: '[個人網站] ' + (data.subject || '新訊息') + ' — ' + data.name,
+        _replyto: data.email,
+        _template: 'table',
+        _captcha: 'false'
+      }),
+      signal: controller ? controller.signal : undefined
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (json) {
+          if (!res.ok || !(json.success === true || json.success === 'true')) {
+            throw new Error(json.message || ('HTTP ' + res.status));
+          }
+        });
+      })
+      .then(showSuccess)
+      .catch(function () {
+        setStatus('送出失敗，請稍後再試，或<a href="' + mailtoLink(data) + '">改用 Email 寄給我</a>。', true);
+      })
+      .then(function () {
+        window.clearTimeout(timer);
+        submitBtn.disabled = false;
+        submitBtn.textContent = '送出';
+      });
+  });
+
   /* 切到其他分頁時暫停，回來後繼續 */
   document.addEventListener('visibilitychange', function () {
     if (document.hidden && !audio.paused) {
