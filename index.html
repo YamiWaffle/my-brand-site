@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>James Chang｜資深軟體工程師・Unity / C# / Flutter / VR 開發</title>
+  <meta name="description" content="James Chang，7 年以上經驗的資深軟體工程師，專長 Unity、C#、Flutter 與 VR 互動開發。曾於 XRSPACE 將 GeckoView 整合至 VR 一體機 Manova，並以 Scrum Master 帶領團隊推出 Pico Store 熱門前十的「PartyOn」。">
+  <meta name="author" content="James Chang">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- 社群分享預覽（Facebook、LINE、LinkedIn、Slack 等） -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="James Chang">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="James Chang｜資深軟體工程師・Unity / C# / Flutter / VR">
+  <meta property="og:description" content="7 年以上經驗，曾於 XRSPACE 整合 GeckoView 至 VR 一體機，並帶領團隊推出 Pico Store 熱門前十的 VR KTV App「PartyOn」。">
+  <meta property="og:image" content="https://img.ai365.fans/cdn-cgi/image/width=1200,quality=85,format=jpeg/artworks/52c4ee0c-4443-460f-9a31-60ba0d565213/d91oo70mgnv.webp">
+  <meta property="og:image:alt" content="James Chang 的形象照">
+  <meta property="profile:first_name" content="James">
+  <meta property="profile:last_name" content="Chang">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- 結構化資料：讓搜尋引擎與 AI 明確知道「這頁在講誰」。內容須與頁面可見文字一致 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "#website",
+        "name": "James Chang",
+        "inLanguage": "zh-Hant-TW"
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "#profilepage",
+        "name": "James Chang｜資深軟體工程師",
+        "inLanguage": "zh-Hant-TW",
+        "isPartOf": { "@id": "#website" },
+        "mainEntity": { "@id": "#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "#person",
+        "name": "James Chang",
+        "givenName": "James",
+        "familyName": "Chang",
+        "jobTitle": "資深軟體工程師",
+        "description": "擁有 7 年以上經驗的資深軟體工程師，專長為 Unity、C# 與 Flutter。曾任職於 XRSPACE，負責將 GeckoView 瀏覽器整合至 VR 一體機 Manova，並擔任 Scrum Master，帶領團隊於半年內推出 VR KTV App「PartyOn」，獲 Pico Store「最受歡迎免費應用」前十名。",
+        "image": "https://img.ai365.fans/cdn-cgi/image/width=1200,quality=85,format=jpeg/artworks/52c4ee0c-4443-460f-9a31-60ba0d565213/d91oo70mgnv.webp",
+        "alumniOf": { "@type": "Organization", "name": "XRSPACE" },
+        "hasOccupation": {
+          "@type": "Occupation",
+          "name": "資深軟體工程師",
+          "skills": "Unity, C#, Flutter, GeckoView 整合, VR 互動開發, 效能最佳化, Scrum 敏捷開發"
+        },
+        "knowsAbout": ["Unity", "C#", "Flutter", "GeckoView", "VR 互動開發", "效能最佳化", "Scrum", "Unity Timeline", "Avatar 動作"],
+        "sameAs": [
+          "https://www.linkedin.com/in/james-chang-5a814413a/",
+          "https://www.facebook.com/profile.php?id=100005688575609",
+          "https://www.instagram.com/yamiwaffle/"
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    /* 在畫面繪製前套用配色，避免閃爍 */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preload" as="image"
+        imagesrcset="https://img.ai365.fans/cdn-cgi/image/width=480,quality=85,format=auto/artworks/52c4ee0c-4443-460f-9a31-60ba0d565213/d91oo70mgnv.webp 480w,
+                     https://img.ai365.fans/cdn-cgi/image/width=800,quality=85,format=auto/artworks/52c4ee0c-4443-460f-9a31-60ba0d565213/d91oo70mgnv.webp 800w,
+                     https://img.ai365.fans/cdn-cgi/image/width=1400,quality=90,format=auto/artworks/52c4ee0c-4443-460f-9a31-60ba0d565213/d91oo70mgnv.webp 1400w"
+        imagesizes="(min-width: 960px) 380px, (min-width: 640px) 260px, 60vw">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="logo" aria-label="James Chang，回到頂端">James Chang</a>
+      <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+        <a href="#about">關於我</a>
+        <a href="#experience">經歷與貢獻</a>
+        <a href="#skills">專業技能</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn music-toggle" type="button" aria-pressed="false" aria-label="播放背景音樂" title="播放背景音樂">
+          <svg class="icon-note" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button class="icon-btn theme-toggle" type="button" aria-label="切換配色" title="切換配色">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="開啟選單">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <figure class="hero-photo reveal">
+          <img src="https://img.ai365.fans/cdn-cgi/image/width=800,quality=85,format=auto/artworks/52c4ee0c-4443-460f-9a31-60ba0d565213/d91oo70mgnv.webp"
+               srcset="https://img.ai365.fans/cdn-cgi/image/width=480,quality=85,format=auto/artworks/52c4ee0c-4443-460f-9a31-60ba0d565213/d91oo70mgnv.webp 480w,
+                       https://img.ai365.fans/cdn-cgi/image/width=800,quality=85,format=auto/artworks/52c4ee0c-4443-460f-9a31-60ba0d565213/d91oo70mgnv.webp 800w,
+                       https://img.ai365.fans/cdn-cgi/image/width=1400,quality=90,format=auto/artworks/52c4ee0c-4443-460f-9a31-60ba0d565213/d91oo70mgnv.webp 1400w"
+               sizes="(min-width: 960px) 380px, (min-width: 640px) 260px, 60vw"
+               alt="James Chang 的形象照" decoding="async" fetchpriority="high">
+        </figure>
+        <div class="hero-text">
+        <p class="eyebrow reveal">James Chang · Senior Software Engineer</p>
+        <h1 class="hero-title reveal">把 <span class="accent">VR 的想像</span><br>變成流暢可用的產品</h1>
+        <p class="hero-lead reveal">7 年以上經驗，專長 Unity、C# 與 Flutter。<br class="br-md">從底層效能到團隊流程，都能把事情推到終點。</p>
+        <ul class="stats reveal" aria-label="成果數據">
+          <li><strong><span class="count" data-target="7">7</span>+</strong><span>年開發經驗</span></li>
+          <li><strong><span class="count" data-target="15">15</span></strong><span>人團隊規模</span></li>
+          <li><strong>Top <span class="count" data-target="10">10</span></strong><span>Pico Store 熱門免費</span></li>
+        </ul>
+        <div class="hero-actions reveal">
+          <a href="#about" class="btn">認識我 ↓</a>
+          <ul class="social" aria-label="社群連結">
+            <li><a href="https://www.facebook.com/profile.php?id=100005688575609" target="_blank" rel="noopener noreferrer" aria-label="Facebook（另開新視窗）" title="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V10.5H8v3h2.5V21h3z"/></svg>
+            </a></li>
+            <li><a href="https://www.instagram.com/yamiwaffle/" target="_blank" rel="noopener noreferrer" aria-label="Instagram（另開新視窗）" title="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>
+            </a></li>
+            <li><a href="https://www.linkedin.com/in/james-chang-5a814413a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn（另開新視窗）" title="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.6a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2zM3.2 9.3h3.6V20.5H3.2zM9.2 9.3h3.4v1.5h.05c.48-.9 1.65-1.85 3.4-1.85 3.6 0 4.3 2.4 4.3 5.5v6.05h-3.6v-5.4c0-1.3 0-2.95-1.8-2.95s-2.1 1.4-2.1 2.85v5.5H9.2z"/></svg>
+            </a></li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section-title reveal"><span class="num">01</span>關於我</h2>
+        <div class="about-card reveal">
+          <p>我是 James Chang，一名擁有 <mark>7 年以上經驗</mark>的資深軟體工程師，專長為 Unity、C# 與 Flutter。</p>
+          <p>曾任職於 XRSPACE，負責將 GeckoView 瀏覽器整合至 VR 一體機 Manova，並擔任 Scrum Master，帶領團隊於半年內推出 VR KTV App「PartyOn」，獲 Pico Store「最受歡迎免費應用」<mark>前十名</mark>。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <h2 class="section-title reveal"><span class="num">02</span>經歷與貢獻</h2>
+        <div class="company reveal">
+          <h3>XRSPACE</h3>
+          <p>資深軟體工程師</p>
+        </div>
+
+        <ol class="timeline">
+          <li class="project reveal">
+            <div class="project-head">
+              <h4>VR 一體機 Manova</h4>
+              <span class="tag">GeckoView 整合</span>
+            </div>
+            <p class="project-summary">負責將 GeckoView 瀏覽器整合至裝置中。</p>
+            <ul class="points">
+              <li><b>互動設計</b><span>針對使用者以控制器或手勢操作時的手部抖動問題，設計虛擬空間中的鍵盤互動。</span></li>
+              <li><b>動態解析度</b><span>因應一體機記憶體限制，導入可隨視窗大小及使用者需求調整的動態解析度機制。</span></li>
+              <li><b>資源釋放</b><span>瀏覽器全螢幕時自動停用場景與 UI 渲染以釋放資源，確保瀏覽器順暢運作。</span></li>
+            </ul>
+          </li>
+
+          <li class="project reveal">
+            <div class="project-head">
+              <h4>VR KTV App「PartyOn」</h4>
+              <span class="tag">Scrum Master</span>
+            </div>
+            <p class="project-summary">主動提案導入 Scrum 開發模式並擔任 Scrum Master，帶領軟體團隊在半年內完成從研發到上線。</p>
+            <div class="highlights">
+              <div><strong>半年</strong><span>從研發到上線</span></div>
+              <div><strong>&lt;5 → 15 人</strong><span>團隊規模成長</span></div>
+              <div><strong>Top 10</strong><span>Pico Store 最受歡迎免費應用</span></div>
+            </div>
+          </li>
+
+          <li class="project reveal">
+            <div class="project-head">
+              <h4>3D 影音創作 App</h4>
+              <span class="tag">Unity Timeline</span>
+            </div>
+            <p class="project-summary">負責 Unity 端開發，以 Timeline 為基礎建立 3D 物件編輯與表演架構。</p>
+            <ul class="points">
+              <li><b>Avatar 動作</b><span>深入研究 Avatar 動作套用與動作銜接。</span></li>
+              <li><b>創作工具</b><span>讓使用者能編輯 Avatar 動作、3D 場景、鏡位與音樂。</span></li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <div class="container">
+        <h2 class="section-title reveal"><span class="num">03</span>專業技能</h2>
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">⌘</div>
+            <h3>技術</h3>
+            <ul class="chips">
+              <li>Unity</li><li>C#</li><li>Flutter</li><li>GeckoView 整合</li><li>VR 互動開發</li><li>效能最佳化</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">⟳</div>
+            <h3>管理</h3>
+            <ul class="chips">
+              <li>Scrum 敏捷開發</li><li>團隊協作</li><li>專案推動</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">✦</div>
+            <h3>工作態度</h3>
+            <p>認真負責，遇到問題主動面對，並積極找出解決方案。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <ul class="social" aria-label="社群連結（頁尾）">
+        <li><a href="https://www.facebook.com/profile.php?id=100005688575609" target="_blank" rel="noopener noreferrer" aria-label="Facebook（另開新視窗）" title="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V10.5H8v3h2.5V21h3z"/></svg>
+        </a></li>
+        <li><a href="https://www.instagram.com/yamiwaffle/" target="_blank" rel="noopener noreferrer" aria-label="Instagram（另開新視窗）" title="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>
+        </a></li>
+        <li><a href="https://www.linkedin.com/in/james-chang-5a814413a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn（另開新視窗）" title="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.6a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2zM3.2 9.3h3.6V20.5H3.2zM9.2 9.3h3.4v1.5h.05c.48-.9 1.65-1.85 3.4-1.85 3.6 0 4.3 2.4 4.3 5.5v6.05h-3.6v-5.4c0-1.3 0-2.95-1.8-2.95s-2.1 1.4-2.1 2.85v5.5H9.2z"/></svg>
+        </a></li>
+      </ul>
+      <p>© <span id="year">2026</span> James Chang · 資深軟體工程師 · Unity / C# / Flutter</p>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="回到頂端">↑</button>
+  <audio id="bgm" src="https://img.ai365.fans/artworks/52c4ee0c-4443-460f-9a31-60ba0d565213/nclcg1jiiw.mp3" loop preload="none"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
