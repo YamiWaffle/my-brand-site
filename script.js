@@ -69,10 +69,11 @@
   });
 
   /* ---- 聯絡表單 ---- */
-  // 寄送服務：FormSubmit（免費、免註冊）。第一次送出時，FormSubmit 會寄一封啟用信到下方信箱，點擊確認後才會開始轉寄。
-  // 啟用後 FormSubmit 會提供一組隨機代碼，可把網址中的 email 換成該代碼，避免信箱被爬蟲抓走。
-  var CONTACT_EMAIL = 'jamesrmp4@gmail.com';
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + CONTACT_EMAIL;
+  // 表單資料寫入 Google 試算表（Google Apps Script 網頁應用程式，程式碼在 google-apps-script/Code.gs）。
+  // 部署後把網址（https://script.google.com/macros/s/……/exec）貼在下面。
+  var SHEET_ENDPOINT = '';
+  // 送出失敗時，引導訪客改用 LinkedIn 聯絡
+  var FALLBACK_URL = 'https://www.linkedin.com/in/james-chang-5a814413a/';
 
   var dialog = document.getElementById('contact-dialog');
   var contactBtn = document.querySelector('.contact-btn');
@@ -146,10 +147,8 @@
     statusEl.innerHTML = html;
     statusEl.classList.toggle('error', !!isError);
   }
-  function mailtoLink(d) {
-    var subject = d.subject || ('來自個人網站的訊息 — ' + d.name);
-    var body = d.message + '\n\n——\n' + d.name + '\n' + d.email;
-    return 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  function showFailure() {
+    setStatus('送出失敗，請稍後再試，或<a href="' + FALLBACK_URL + '" target="_blank" rel="noopener noreferrer">透過 LinkedIn 聯絡我</a>。', true);
   }
   function showSuccess() {
     form.reset();
@@ -172,8 +171,14 @@
       message: f.message.value.trim()
     };
 
-    // 防機器人欄位被填寫：假裝成功，不實際寄送
+    // 防機器人欄位被填寫：假裝成功，不實際送出
     if (f._honey.value) { showSuccess(); return; }
+
+    if (!SHEET_ENDPOINT) {
+      console.warn('[聯絡表單] 尚未設定 SHEET_ENDPOINT：請把 Google Apps Script 部署網址貼到 script.js。');
+      showFailure();
+      return;
+    }
 
     submitBtn.disabled = true;
     submitBtn.textContent = '送出中…';
@@ -181,32 +186,29 @@
     var controller = 'AbortController' in window ? new AbortController() : null;
     var timer = window.setTimeout(function () { if (controller) controller.abort(); }, 15000);
 
-    fetch(FORM_ENDPOINT, {
+    // 避開 CORS：Content-Type 用 text/plain（「簡單請求」，瀏覽器不發 OPTIONS 預檢；Apps Script 無法回應預檢）。
+    // 不可改成 application/json，也不要加自訂標頭，否則會觸發預檢而被擋。
+    // 內容仍是 JSON 字串，Apps Script 端用 e.postData.contents 解析。
+    fetch(SHEET_ENDPOINT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({
         name: data.name,
         email: data.email,
-        subject: data.subject || '（未填寫）',
+        subject: data.subject,
         message: data.message,
-        _subject: '[個人網站] ' + (data.subject || '新訊息') + ' — ' + data.name,
-        _replyto: data.email,
-        _template: 'table',
-        _captcha: 'false'
+        page: window.location.href
       }),
+      redirect: 'follow', // Apps Script 會 302 轉址到 googleusercontent.com 再回傳結果
       signal: controller ? controller.signal : undefined
     })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (json) {
-          if (!res.ok || !(json.success === true || json.success === 'true')) {
-            throw new Error(json.message || ('HTTP ' + res.status));
-          }
+          if (!res.ok || json.ok !== true) throw new Error(json.error || ('HTTP ' + res.status));
         });
       })
       .then(showSuccess)
-      .catch(function () {
-        setStatus('送出失敗，請稍後再試，或<a href="' + mailtoLink(data) + '">改用 Email 寄給我</a>。', true);
-      })
+      .catch(showFailure)
       .then(function () {
         window.clearTimeout(timer);
         submitBtn.disabled = false;
