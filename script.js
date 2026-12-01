@@ -71,7 +71,7 @@
   /* ---- 聯絡表單 ---- */
   // 表單資料寫入 Google 試算表（Google Apps Script 網頁應用程式，程式碼在 google-apps-script/Code.gs）。
   // 部署後把網址（https://script.google.com/macros/s/……/exec）貼在下面。
-  var SHEET_ENDPOINT = '';
+  var SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyy74AR0ObvpoB8Dulv5eb94a9-Lmulyz2x6Xet7XgdYQVvLt9W9e2fP8HhxAldAXkObw/exec';
   // 送出失敗時，引導訪客改用 LinkedIn 聯絡
   var FALLBACK_URL = 'https://www.linkedin.com/in/james-chang-5a814413a/';
 
